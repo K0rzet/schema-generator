@@ -1,0 +1,22 @@
+// Учебная схема: автор, публикация и рубрика.
+// Схема строит диаграмму, база данных не нужна.
+model Author {
+  id    Int    @id
+  name  String
+  posts Post[]
+}
+
+model Category {
+  id    Int    @id
+  title String
+  posts Post[]
+}
+
+model Post {
+  id         Int       @id
+  title      String
+  authorId   Int
+  author     Author    @relation(fields: [authorId], references: [id])
+  categoryId Int?
+  category   Category? @relation(fields: [categoryId], references: [id])
+}

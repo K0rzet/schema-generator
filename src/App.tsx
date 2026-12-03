@@ -17,6 +17,7 @@ import {
   type BuiltinThemeId,
   type ErdTheme,
 } from './erdTheme';
+import sampleSchema from '../examples/editorial.prisma?raw';
 import './App.css';
 
 const BUILTIN_THEME_IDS = Object.keys(BUILTIN_THEME_MAP) as BuiltinThemeId[];
@@ -30,49 +31,7 @@ function hexForColorInput(v: string): string {
   return isHex6(v) ? v.trim() : '#000000';
 }
 
-const SAMPLE_SCHEMA = `// Пример схемы Prisma
-model User {
-  id        Int       @id @default(autoincrement())
-  email     String    @unique
-  name      String?
-  createdAt DateTime  @default(now())
-  posts     Post[]
-  profile   Profile?
-}
-
-model Post {
-  id          Int        @id @default(autoincrement())
-  title       String
-  content     String?
-  published   Boolean    @default(false)
-  authorId    Int
-  author      User       @relation(fields: [authorId], references: [id])
-  categoryId  Int?
-  category    Category?  @relation(fields: [categoryId], references: [id])
-  tags        Tag[]
-  createdAt   DateTime   @default(now())
-}
-
-model Profile {
-  id     Int     @id @default(autoincrement())
-  bio    String?
-  avatar String?
-  userId Int     @unique
-  user   User    @relation(fields: [userId], references: [id])
-}
-
-model Category {
-  id    Int    @id @default(autoincrement())
-  name  String @unique
-  posts Post[]
-}
-
-model Tag {
-  id    Int    @id @default(autoincrement())
-  name  String @unique
-  posts Post[]
-}
-`;
+const SAMPLE_SCHEMA = sampleSchema;
 
 const ERD_AI_PROMPT = `Ты эксперт по Prisma и ERD. Сгенерируй schema.prisma для ERD-диаграммы.
 
